@@ -1,0 +1,99 @@
+.zona_impresion{
+	position: absolute;
+	box-sizing: border-box;
+width: 60%;
+	-webkit-box-shadow: 7px 6px 21px -2px rgba(0,0,0,0.58);
+-moz-box-shadow: 7px 6px 21px -2px rgba(0,0,0,0.58);
+box-shadow: 7px 6px 21px -2px rgba(0,0,0,0.58);
+}
+
+
+/* Color de fondo espacial oscuro para que resalten las tarjetas alienígenas */
+.space-bg {
+    background-color: #050c18 !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/* Correcciones adicionales para forzar el diseño de otro planeta */
+
+.space-card {
+    background: rgba(13, 27, 42, 0.95) !important;
+    border: 2px solid #00ffcc !important;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.4);
+}
+
+.alien-fieldset {
+    border: 1px dashed rgba(0, 255, 204, 0.5) !important;
+    padding: 20px !important;
+    margin-bottom: 25px !important;
+    border-radius: 8px;
+    background: rgba(5, 12, 24, 0.4);
+}
+
+.alien-legend {
+    color: #39ff14 !important;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.8);
+    font-weight: bold;
+    border-bottom: none !important; /* Quita la línea gris por defecto de Bootstrap 3 */
+    width: auto !important;
+    padding: 0 10px !important;
+    font-size: 16px !important;
+}
+
+.alien-input {
+    background-color: #0d1b2a !important;
+    border: 1px solid #00ffcc !important;
+    color: #ffffff !important;
+    box-shadow: none;
+}
+
+.alien-input:focus {
+    border-color: #ff007f !important;
+    box-shadow: 0 0 12px #ff007f !important;
+}
+
+.alien-label {
+    color: #00ffcc !important;
+    font-weight: bold;
+}
+
+/* Estilos de botones de comando nativos */
+.btn-alien-submit {
+    background: transparent;
+    color: #39ff14;
+    border: 2px solid #39ff14;
+    padding: 10px 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+    border-radius: 4px;
+}
+
+.btn-alien-submit:hover {
+    background: #39ff14;
+    color: #000000;
+    box-shadow: 0 0 20px #39ff14;
+}
+
+.btn-alien-cancel {
+    background: transparent;
+    color: #ff007f;
+    border: 2px solid #ff007f;
+    padding: 10px 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+    border-radius: 4px;
+}
+
+.btn-alien-cancel:hover {
+    background: #ff007f;
+    color: #ffffff;
+    box-shadow: 0 0 20px #ff007f;
+}
+
+.alien-input, select.alien-input option {
+    background-color: #0d1b2a !important;
+    color: #ffffff !important;
+}

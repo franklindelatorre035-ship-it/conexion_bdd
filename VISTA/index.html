@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operaciones</title>
+</head>
+<body>
+
+<form action="/calcular" method="get">
+    <table border="1" width="50%">
+        <tr>
+            <td>Número 1</td>
+            <td><input type="text" name="n1" ></td>
+        </tr>
+
+        <tr>
+            <td>Número 2</td>
+            <td><input type="text" name="n2" ></td>
+        </tr>
+
+        <tr>
+            <td colspan="2" align="center">
+
+                <button type="submit" name="operacion" value="sumar">Sumar</button>
+                <button type="submit" name="operacion" value="restar">Restar</button>
+                <button type="submit" name="operacion" value="multiplicar">Multiplicar</button>
+                <button type="submit" name="operacion" value="dividir">Dividir</button>
+
+                <button type="button" onclick="window.location.href='/escritorio'">
+                    Salir
+                </button>
+
+            </td>
+        </tr>
+    </table>
+</form>
+
+</body>
+</html>

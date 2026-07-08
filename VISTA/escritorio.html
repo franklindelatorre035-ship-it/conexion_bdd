@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escritorio</title>
+    <link rel="stylesheet" href="/PUBLIC/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/PUBLIC/css/ticket.css">
+</head>
+<body class="space-bg">
+
+    <div class="container" style="margin-top: 50px; margin-bottom: 30px;">
+        <div class="row">
+            <div class="col-xs-12 col-md-8 col-md-offset-2 space-card">
+               
+                <form action="/escritorio" method="GET" class="p-5">
+                   
+                    <input type="hidden" id="accion" name="accion" value="nuevo">
+
+                    <div class="text-center" style="margin-bottom: 40px;">
+                        <h3 class="form-title" id="titulo-formulario" style="color: #00ffcc; font-weight: bold; letter-spacing: 2px;">
+                            FORMULARIO DE INGRESO A LA CORPORACIÓN JD
+                        </h3>
+                    </div>
+                   
+                    <fieldset class="alien-fieldset">
+                        <legend class="alien-legend" id="leyenda-formulario">🛸 01. DATOS PERSONALES</legend>
+   
+                        <div class="row">
+                            <div class="col-sm-12 form-group">
+                                <label for="cedula" class="alien-label">Cédula:</label>
+                                <input type="text" id="cedula" name="cedula" pattern="[0-9]+" title="La cédula solo debe contener números." onkeypress="return /[0-9]/i.test(event.key)" class="form-control alien-input" placeholder="Ingrese su número de cédula" required>
+                            </div>
+                            
+                            <div class="col-sm-6 form-group">
+                                <label for="nombre" class="alien-label">Nombres:</label>
+                                <input type="text" id="nombre" name="nombre" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" title="El nombre solo debe contener letras y espacios." onkeypress="return /[A-Za-zÁÉÍÓÚáéíóúÑñ\s]/i.test(event.key)" class="form-control alien-input" placeholder="Ingrese sus dos nombres" required>
+                            </div>
+
+                            <div class="col-sm-6 form-group">
+                                <label for="apellido" class="alien-label">Apellidos:</label>
+                                <input type="text" id="apellido" name="apellido" pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" title="El apellido solo debe contener letras y espacios." onkeypress="return /[A-Za-zÁÉÍÓÚáéíóúÑñ\s]/i.test(event.key)" class="form-control alien-input" placeholder="Ingrese sus dos apellidos" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="direccion" class="alien-label">Dirección:</label>
+                            <input type="text" id="direccion" name="direccion" class="form-control alien-input" placeholder="Calle, Avenida, Sector" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contacto" class="alien-label">Contacto:</label>
+                            <input type="text" id="contacto" name="contacto" pattern="[0-9]+" title="El contacto solo debe contener números enteros" onkeypress="return /[0-9]/i.test(event.key)" class="form-control alien-input" placeholder="Ingrese su número de celular (solo números)" required>
+                        </div>
+                    </fieldset>
+
+                    <div class="row" style="margin-top: 30px;">
+                        <div class="col-xs-6 text-left">
+                            <input type="reset" class="btn btn-alien-cancel" value="cancelar" onclick="restablecerFormulario()">
+                        </div>
+                        <div class="col-xs-6 text-right">
+                            <input type="submit" class="btn btn-alien-submit" id="btn-enviar" value="aceptar">
+                        </div>
+                    </div>
+                </form>
+               
+            </div>
+        </div>
+    </div>
+
+    <div class="container" style="margin-bottom: 50px;">
+        <div class="row">
+            <div class="col-xs-12 col-md-8 col-md-offset-2 space-card" id="tarjeta-lista" style="padding: 20px; display: none;">
+                <h4 style="color: #00ffcc; font-weight: bold; margin-bottom: 20px;">🛸 REGISTRO PROCESADO CON ÉXITO</h4>
+                <div id="contenedor-lista"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getCookie(name) {
+            let matches = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, '\\$1') + "=([^;]*)"));
+            return matches ? decodeURIComponent(matches[1]) : null;
+        }
+
+        function borrarCookie(name) {
+            document.cookie = name + '=; Max-Age=-99999999; path=/;';
+        }
+
+        // Al cargar la página, verificamos si Express nos dejó la cookie del último usuario modificado/guardado
+        const usuarioRaw = getCookie('ultimo_usuario');
+        if (usuarioRaw) {
+            const user = JSON.parse(usuarioRaw);
+            document.getElementById('tarjeta-lista').style.display = 'block';
+            const contenedor = document.getElementById('contenedor-lista');
+            
+            contenedor.innerHTML = `
+                <div style="padding: 15px; background: rgba(0, 0, 0, 0.5); border-left: 4px solid #00ffcc; border-radius: 4px; color: #fff;">
+                    <div class="row">
+                        <div class="col-xs-9 col-sm-10">
+                            <strong>Cédula:</strong> ${user.usu_cedula} | 
+                            <strong>Nombre:</strong> ${user.usu_nombres} ${user.usu_apellidos} <br>
+                            <small style="color: #ccc;">
+                                <strong>Dirección:</strong> ${user.usu_direccion} | 
+                                <strong>Contacto:</strong> ${user.usu_contacto}
+                            </small>
+                        </div>
+                        <div class="col-xs-3 col-sm-2 text-right">
+                            <button type="button" class="btn btn-xs btn-alien-submit" style="margin-top: 5px;"
+                                onclick="editarRegistro('${user.usu_cedula}', '${user.usu_nombres}', '${user.usu_apellidos}', '${user.usu_direccion}', '${user.usu_contacto}')">
+                                Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            // Borramos la cookie para que no se quede fija si refrescan la pantalla manualmente
+            borrarCookie('ultimo_usuario');
+        }
+
+        // Función que se activa al dar clic al botón "Editar" de la lista inferior
+        function editarRegistro(cedula, nombre, apellido, direccion, contacto) {
+            document.getElementById('accion').value = 'editar';
+            
+            // Bloqueamos la cédula ya que es tu Llave Primaria del WHERE en el SP
+            document.getElementById('cedula').value = cedula;
+            document.getElementById('cedula').readOnly = true; 
+            
+            document.getElementById('nombre').value = nombre;
+            document.getElementById('apellido').value = apellido;
+            document.getElementById('direccion').value = direccion;
+            document.getElementById('contacto').value = contacto;
+            
+            // Cambios estéticos para avisar al usuario que está editando
+            document.getElementById('titulo-formulario').innerText = "MODIFICAR REGISTRO DE LA CORPORACIÓN";
+            document.getElementById('btn-enviar').value = "Actualizar";
+
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+        
+        window.editarRegistro = editarRegistro;
+
+        // Función que limpia los estados de edición si presionan "Cancelar"
+        function restablecerFormulario() {
+            document.getElementById('accion').value = 'nuevo';
+            document.getElementById('cedula').readOnly = false;
+            document.getElementById('titulo-formulario').innerText = "FORMULARIO DE INGRESO A LA CORPORACIÓN JD";
+            document.getElementById('btn-enviar').value = "aceptar";
+        }
+
+        // Limpia la barra de direcciones de los parámetros de consulta (?cedula=...&accion=...)
+        if (window.location.search) {
+            setTimeout(() => {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }, 100);
+        }
+    </script>
+</body>
+</html>

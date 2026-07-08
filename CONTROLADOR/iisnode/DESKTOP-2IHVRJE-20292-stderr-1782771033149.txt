@@ -1,0 +1,56 @@
+Error en la consulta SQL:  Out of range value for column 'p_usu_cedula' at row 1
+Error general: Error: Out of range value for column 'p_usu_cedula' at row 1
+    at query (C:\inetpub\wwwroot\appnode\CONFIG\conexion.js:15:38)
+    at Object.ejecutasql (C:\inetpub\wwwroot\appnode\CONFIG\ejecuta.js:5:30)
+    at Object.info_escritorio (C:\inetpub\wwwroot\appnode\MODELO\escritorio.js:7:38)
+    at C:\inetpub\wwwroot\appnode\CONTROLADOR\inicio.js:176:34
+    at Layer.handleRequest (C:\inetpub\wwwroot\appnode\node_modules\router\lib\layer.js:152:17)
+    at next (C:\inetpub\wwwroot\appnode\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\inetpub\wwwroot\appnode\node_modules\router\lib\route.js:117:3)
+    at handle (C:\inetpub\wwwroot\appnode\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\inetpub\wwwroot\appnode\node_modules\router\lib\layer.js:152:17)
+    at C:\inetpub\wwwroot\appnode\node_modules\router\index.js:295:15 {
+  code: 'ER_WARN_DATA_OUT_OF_RANGE',
+  errno: 1264,
+  sqlState: '22003',
+  sqlMessage: "Out of range value for column 'p_usu_cedula' at row 1",
+  sql: 'CALL sp_usuario(1, ?, ?, ?, NULL, NULL, ?, ?)'
+}
+(node:20292) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Error en la consulta SQL:  Out of range value for column 'p_usu_cedula' at row 1
+Error general: Error: Out of range value for column 'p_usu_cedula' at row 1
+    at query (C:\inetpub\wwwroot\appnode\CONFIG\conexion.js:15:38)
+    at Object.ejecutasql (C:\inetpub\wwwroot\appnode\CONFIG\ejecuta.js:5:30)
+    at Object.actualizar_usuario (C:\inetpub\wwwroot\appnode\MODELO\escritorio.js:15:38)
+    at C:\inetpub\wwwroot\appnode\CONTROLADOR\inicio.js:174:34
+    at Layer.handleRequest (C:\inetpub\wwwroot\appnode\node_modules\router\lib\layer.js:152:17)
+    at next (C:\inetpub\wwwroot\appnode\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\inetpub\wwwroot\appnode\node_modules\router\lib\route.js:117:3)
+    at handle (C:\inetpub\wwwroot\appnode\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\inetpub\wwwroot\appnode\node_modules\router\lib\layer.js:152:17)
+    at C:\inetpub\wwwroot\appnode\node_modules\router\index.js:295:15 {
+  code: 'ER_WARN_DATA_OUT_OF_RANGE',
+  errno: 1264,
+  sqlState: '22003',
+  sqlMessage: "Out of range value for column 'p_usu_cedula' at row 1",
+  sql: 'CALL sp_usuario(2, ?, ?, ?, NULL, NULL, ?, ?)'
+}
+Error en la consulta SQL:  Out of range value for column 'p_usu_cedula' at row 1
+Error general: Error: Out of range value for column 'p_usu_cedula' at row 1
+    at query (C:\inetpub\wwwroot\appnode\CONFIG\conexion.js:15:38)
+    at Object.ejecutasql (C:\inetpub\wwwroot\appnode\CONFIG\ejecuta.js:5:30)
+    at Object.info_escritorio (C:\inetpub\wwwroot\appnode\MODELO\escritorio.js:7:38)
+    at C:\inetpub\wwwroot\appnode\CONTROLADOR\inicio.js:176:34
+    at Layer.handleRequest (C:\inetpub\wwwroot\appnode\node_modules\router\lib\layer.js:152:17)
+    at next (C:\inetpub\wwwroot\appnode\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\inetpub\wwwroot\appnode\node_modules\router\lib\route.js:117:3)
+    at handle (C:\inetpub\wwwroot\appnode\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\inetpub\wwwroot\appnode\node_modules\router\lib\layer.js:152:17)
+    at C:\inetpub\wwwroot\appnode\node_modules\router\index.js:295:15 {
+  code: 'ER_WARN_DATA_OUT_OF_RANGE',
+  errno: 1264,
+  sqlState: '22003',
+  sqlMessage: "Out of range value for column 'p_usu_cedula' at row 1",
+  sql: 'CALL sp_usuario(1, ?, ?, ?, NULL, NULL, ?, ?)'
+}

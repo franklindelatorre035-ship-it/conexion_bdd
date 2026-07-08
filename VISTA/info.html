@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información de Ingreso</title>
+    <link rel="stylesheet" href="/PUBLIC/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/PUBLIC/css/ticket.css">
+</head>
+<body class="space-bg">
+
+    <div class="container" style="margin-top: 50px; margin-bottom: 50px;">
+        <div class="row">
+            <div class="col-xs-12 col-md-8 col-md-offset-2 space-card p-5" style="padding: 40px;">
+                
+                <div class="text-center" style="margin-bottom: 40px;">
+                    <h3 class="form-title" style="color: #00ffcc; font-weight: bold; letter-spacing: 2px;">
+                        DATOS PROCESADOS - CORPORACIÓN JD
+                    </h3>
+                </div>
+                
+                <fieldset class="alien-fieldset">
+                    <legend class="alien-legend">🛸 RESPUESTA DEL SISTEMA</legend>
+                    
+                    <div style="color: #fff; font-size: 18px; font-family: monospace; padding: 10px 20px;">
+                        
+                        <script>
+                            let cookieTexto = decodeURIComponent(document.cookie.split('texto=')[1]?.split(';')[0] || "");
+                            let [nom, ape, dir] = cookieTexto.split('*');
+                            
+                            document.write('<p class="alien-label" style="margin-bottom: 15px;"><strong style="color: #00ffcc;">Nombre:</strong> ' + nom + '</p>');
+                            document.write('<p class="alien-label" style="margin-bottom: 15px;"><strong style="color: #00ffcc;">Apellido:</strong> ' + ape + '</p>');
+                            document.write('<p class="alien-label" style="margin-bottom: 15px;"><strong style="color: #00ffcc;">Dirección:</strong> ' + dir + '</p>');
+                        </script>
+
+                    </div>
+                </fieldset>
+
+                <div class="row" style="margin-top: 30px;">
+                    <div class="col-xs-12 text-center">
+                      <a href="/salir" class="btn btn-alien-cancel" style="text-decoration: none; display: inline-block;">
+    🛸 Salir
+</a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

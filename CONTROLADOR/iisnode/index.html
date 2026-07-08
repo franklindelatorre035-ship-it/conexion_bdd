@@ -1,0 +1,87 @@
+<html>
+<head>
+    <title>iisnode logs</title>
+    <style type="text/css">
+        body
+        {
+            font-family: "Trebuchet MS" , Arial, Helvetica, sans-serif;
+        }
+        table
+        {
+            border-collapse: collapse;
+        }
+        td, th
+        {
+            border: 1px solid lightgray;
+            padding: 3px 7px 2px 7px;
+        }
+        th
+        {
+            text-align: left;
+            padding-top: 5px;
+            padding-bottom: 4px;
+            background-color: Gray;
+            color: #ffffff;
+        }
+        td.stderr
+        {
+            color: Red;
+        }
+    </style>
+</head>
+<body>
+    <table id="logFilesTable">
+        <tr>
+            <th>
+                Computer name
+            </th>
+            <th>
+                PID
+            </th>
+            <th>
+                Type
+            </th>
+            <th>
+                Created
+            </th>
+            <th>
+                Link
+            </th>
+        </tr>
+    </table>
+    <p id="lastUpdated"></p>
+    <script type="text/javascript">
+
+        // this is replaced with actual data at runtime by code in interceptor.js
+        var logFiles = [{"file":"DESKTOP-2IHVRJE-10704-stdout-1783451959966.txt","computername":"DESKTOP-2IHVRJE","pid":10704,"type":"stdout","created":1783451959966},{"file":"DESKTOP-2IHVRJE-13544-stdout-1783534086814.txt","computername":"DESKTOP-2IHVRJE","pid":13544,"type":"stdout","created":1783534086814},{"file":"DESKTOP-2IHVRJE-14360-stdout-1782771658193.txt","computername":"DESKTOP-2IHVRJE","pid":14360,"type":"stdout","created":1782771658193},{"file":"DESKTOP-2IHVRJE-14436-stdout-1783095657111.txt","computername":"DESKTOP-2IHVRJE","pid":14436,"type":"stdout","created":1783095657111},{"file":"DESKTOP-2IHVRJE-15204-stdout-1782770969256.txt","computername":"DESKTOP-2IHVRJE","pid":15204,"type":"stdout","created":1782770969256},{"file":"DESKTOP-2IHVRJE-15516-stdout-1782773613835.txt","computername":"DESKTOP-2IHVRJE","pid":15516,"type":"stdout","created":1782773613835},{"file":"DESKTOP-2IHVRJE-15728-stdout-1783457450553.txt","computername":"DESKTOP-2IHVRJE","pid":15728,"type":"stdout","created":1783457450553},{"file":"DESKTOP-2IHVRJE-15916-stderr-1782770525768.txt","computername":"DESKTOP-2IHVRJE","pid":15916,"type":"stderr","created":1782770525768},{"file":"DESKTOP-2IHVRJE-15916-stdout-1782770525765.txt","computername":"DESKTOP-2IHVRJE","pid":15916,"type":"stdout","created":1782770525765},{"file":"DESKTOP-2IHVRJE-1612-stdout-1782773710099.txt","computername":"DESKTOP-2IHVRJE","pid":1612,"type":"stdout","created":1782773710099},{"file":"DESKTOP-2IHVRJE-18956-stdout-1782774144143.txt","computername":"DESKTOP-2IHVRJE","pid":18956,"type":"stdout","created":1782774144143},{"file":"DESKTOP-2IHVRJE-19844-stdout-1783475939273.txt","computername":"DESKTOP-2IHVRJE","pid":19844,"type":"stdout","created":1783475939273},{"file":"DESKTOP-2IHVRJE-20292-stderr-1782771033149.txt","computername":"DESKTOP-2IHVRJE","pid":20292,"type":"stderr","created":1782771033149},{"file":"DESKTOP-2IHVRJE-20292-stdout-1782771033145.txt","computername":"DESKTOP-2IHVRJE","pid":20292,"type":"stdout","created":1782771033145},{"file":"DESKTOP-2IHVRJE-20408-stdout-1782773687249.txt","computername":"DESKTOP-2IHVRJE","pid":20408,"type":"stdout","created":1782773687249},{"file":"DESKTOP-2IHVRJE-2080-stderr-1782854904641.txt","computername":"DESKTOP-2IHVRJE","pid":2080,"type":"stderr","created":1782854904641},{"file":"DESKTOP-2IHVRJE-2080-stdout-1782854904613.txt","computername":"DESKTOP-2IHVRJE","pid":2080,"type":"stdout","created":1782854904613},{"file":"DESKTOP-2IHVRJE-3472-stderr-1782771888099.txt","computername":"DESKTOP-2IHVRJE","pid":3472,"type":"stderr","created":1782771888099},{"file":"DESKTOP-2IHVRJE-3472-stdout-1782771888095.txt","computername":"DESKTOP-2IHVRJE","pid":3472,"type":"stdout","created":1782771888095},{"file":"DESKTOP-2IHVRJE-4260-stdout-1782773568831.txt","computername":"DESKTOP-2IHVRJE","pid":4260,"type":"stdout","created":1782773568831},{"file":"DESKTOP-2IHVRJE-6944-stdout-1783479073407.txt","computername":"DESKTOP-2IHVRJE","pid":6944,"type":"stdout","created":1783479073407}];
+        var lastUpdated = 1783534087328;
+        var date = new Date();
+
+        date.setTime(lastUpdated);
+        document.getElementById('lastUpdated').innerHTML = 'Index was last updated ' + date;
+
+        logFiles.sort(function (a, b) {
+            return b.created - a.created;
+        });
+
+        var logFilesTable = document.getElementById("logFilesTable");
+        for (var i = 0; i < logFiles.length; i++) {
+            var logFile = logFiles[i];
+            date.setTime(logFile.created);
+            var row = logFilesTable.insertRow(-1);
+            var computerNameCell = row.insertCell(0);
+            var pidCell = row.insertCell(1);
+            var typeCell = row.insertCell(2);
+            var dateCell = row.insertCell(3);
+            var logCell = row.insertCell(4);
+            computerNameCell.innerHTML = logFile.computername;
+            pidCell.innerHTML = logFile.pid.toString();
+            typeCell.innerHTML = logFile.type;
+            typeCell.setAttribute('class', logFile.type);
+            dateCell.innerHTML = date.toString();
+            logCell.innerHTML = '<a href="' + logFile.file + '">log</a>';
+        };
+
+    </script>
+</body>
+</html>

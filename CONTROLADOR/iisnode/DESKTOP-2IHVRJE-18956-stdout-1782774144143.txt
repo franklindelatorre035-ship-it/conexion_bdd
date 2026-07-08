@@ -1,0 +1,3 @@
+Servidor corriendo en http://localhost:\\.\pipe\d65245b5-ee88-4647-be87-089d05cba435
+◇ injected env (5) from ..\CONFIG\.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+Pool de MYSQL creado correctamente

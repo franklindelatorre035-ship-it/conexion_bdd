@@ -1,0 +1,10 @@
+(node:2992) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:2992) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Application has thrown an uncaught exception and is terminated:
+Error [ERR_STREAM_WRITE_AFTER_END]: write after end
+    at ServerResponse.end (node:_http_outgoing:1042:15)
+    at Server.<anonymous> (C:\inetpub\wwwroot\appnode\segundo.js:30:9)
+    at Server.emit (node:events:508:28)
+    at parserOnIncoming (node:_http_server:1212:12)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:123:17)
